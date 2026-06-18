@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sanu 💜</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#3d0066,#7b2cbf,#c77dff);color:white;text-align:center;overflow-x:hidden}
+.page{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+.hidden{display:none}
+#cake{font-size:140px;cursor:pointer;animation:swing 2s infinite ease-in-out}
+@keyframes swing{0%{transform:rotate(-15deg)}50%{transform:rotate(15deg)}100%{transform:rotate(-15deg)}}
+.flower{position:fixed;font-size:28px;pointer-events:none;animation:fall linear forwards,sway 2s ease-in-out infinite}
+@keyframes fall{from{transform:translateY(-100px)}to{transform:translateY(120vh)}}
+@keyframes sway{0%,100%{margin-left:-15px}50%{margin-left:15px}}
+.card{background:rgba(255,255,255,.15);padding:20px;border-radius:20px;margin:10px;width:240px;cursor:pointer}
+button{padding:10px 18px;border:none;border-radius:20px;cursor:pointer}
+img.preview{max-width:150px;border-radius:10px;margin:5px}
+textarea,input{width:min(90vw,600px);padding:10px;margin:10px}
+</style>
+</head>
+<body>
+
+<div id="home" class="page">
+<h1>Happy Birthday Sanu 💜</h1>
+<p>Click the cake for your surprise</p>
+<div id="cake">🎂</div>
+</div>
+
+<div id="flowersPage" class="page hidden">
+<h1>For You Sanu 💜</h1>
+<p>Just a moment...</p>
+</div>
+
+<div id="menu" class="page hidden">
+<h2>Made Just For You 💜</h2>
+<div class="card" onclick="openPage('flowerGift')">🌸 Favourite Flower</div>
+<div class="card" onclick="openPage('memories')">📸 Our Memories</div>
+<div class="card" onclick="openPage('letter')">💌 Love Letter</div>
+</div>
+
+<div id="flowerGift" class="page hidden">
+<button onclick="backMenu()">← Go Back</button>
+<h2>Favourite Flower</h2>
+<p>Paste YouTube Embed Link Below</p>
+<input id="ytlink" placeholder="https://www.youtube.com/embed/...">
+<button onclick="loadVideo()">Load Video</button>
+<div id="video"></div>
+</div>
+
+<div id="memories" class="page hidden">
+<button onclick="backMenu()">← Go Back</button>
+<h2>Our Memories Together</h2>
+<input type="file" id="photos" multiple accept="image/*">
+<div id="gallery"></div>
+</div>
+
+<div id="letter" class="page hidden">
+<button onclick="backMenu()">← Go Back</button>
+<h2>Love Letter 💌</h2>
+<textarea id="letterInput" rows="8" placeholder="Write your letter here"></textarea>
+<br>
+<button onclick="showLetter()">Open Envelope</button>
+<h1>✉️</h1>
+<p id="typed"></p>
+</div>
+
+<script>
+document.getElementById('cake').onclick=()=>{
+document.getElementById('home').classList.add('hidden');
+document.getElementById('flowersPage').classList.remove('hidden');
+
+for(let i=0;i<300;i++){
+ let f=document.createElement('div');
+ f.className='flower';
+ f.innerHTML=Math.random()>0.5?'🌸':'💜';
+ f.style.left=Math.random()*100+'vw';
+ f.style.animationDuration=(3+Math.random()*5)+'s';
+ document.body.appendChild(f);
+ setTimeout(()=>f.remove(),8000);
+}
+setTimeout(()=>{
+ document.getElementById('flowersPage').classList.add('hidden');
+ document.getElementById('menu').classList.remove('hidden');
+},5000);
+};
+
+function hideAll(){
+['menu','flowerGift','memories','letter'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+}
+function openPage(id){hideAll();document.getElementById(id).classList.remove('hidden');}
+function backMenu(){hideAll();document.getElementById('menu').classList.remove('hidden');}
+
+function loadVideo(){
+const link=document.getElementById('ytlink').value;
+document.getElementById('video').innerHTML='<iframe width="320" height="200" src="'+link+'" allowfullscreen></iframe>';
+}
+
+document.getElementById('photos').addEventListener('change',e=>{
+const g=document.getElementById('gallery'); g.innerHTML='';
+[...e.target.files].slice(0,10).forEach(file=>{
+ const img=document.createElement('img');
+ img.className='preview';
+ img.src=URL.createObjectURL(file);
+ g.appendChild(img);
+});
+});
+
+function showLetter(){
+const text=document.getElementById('letterInput').value;
+const out=document.getElementById('typed');
+out.innerHTML='';
+let i=0;
+(function type(){
+ if(i<text.length){out.innerHTML+=text.charAt(i++);setTimeout(type,30);}
+})();
+}
+</script>
+</body>
+</html>
